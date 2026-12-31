@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#141118">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
-<meta property="og:url" content="https://tolo-inks.github.io/">
+<meta property="og:url" content="https://tolo-inks.github.io/ToloInks-Developer/">
 <meta property="og:title" content="ToloInks · App Developer">
 <meta property="og:description" content="Todos mis juegos y apps en un solo lugar. Gratis, directo en tu navegador.">
-<meta property="og:image" content="https://tolo-inks.github.io/img/compartir.jpg">
+<meta property="og:image" content="https://tolo-inks.github.io/ToloInks-Developer/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
@@ -28,7 +28,7 @@
 <main id="proyectos" aria-label="Juegos y apps">
   <noscript><p>Activa JavaScript para ver el catálogo, o entra a <a href="https://github.com/tolo-inks">github.com/tolo-inks</a>.</p></noscript>
 </main>
-<footer>© <span id="anio"></span> ToloInks</footer>
+<footer>© <span id="anio">2027</span> ToloInks</footer>
 <div id="aviso" role="status"></div>
 
 <script type="module">
@@ -66,11 +66,10 @@ function tarjeta(datos, p, destacada) {
   img.onerror = () => { img.onerror = null; img.src = logoGenerado(p.nombre); };
   img.src = (destacada && p.portada) || p.logo || logoGenerado(p.nombre);
 
-  const botones = el('div', { className: 'corto' },
+  const botones = el('div', { className: 'botones' },
     // El título ya es el enlace accesible; este botón es la señal visual.
     el('a', { href: destino, className: 'abrir', textContent: 'Abrir', tabIndex: -1, ariaHidden: 'true' }),
-    el('button', { type: 'button', title: 'Copiar link', onclick: () => copiar(corto) },
-      el('span', {}, el('i', { textContent: base.host + base.pathname }), p.corto), el('b', { textContent: 'Copiar' })));
+    el('button', { type: 'button', textContent: 'Copiar', ariaLabel: `Copiar link de ${p.nombre}`, onclick: () => copiar(corto) }));
   return el('article', { className: destacada && p.portada ? 'destacada' : '' },
     img,
     el('div', { className: 'texto' },
@@ -80,7 +79,7 @@ function tarjeta(datos, p, destacada) {
     botones);
 }
 
-$('anio').textContent = new Date().getFullYear();
+$('anio').textContent = Math.max(2027, new Date().getFullYear());
 
 try {
   const r = await fetch('datos.json', { cache: 'no-cache' });

@@ -4,11 +4,9 @@ Página única con todos los juegos y apps, y acortador de links. No hay nada qu
 
 ## Publicar
 
-1. En GitHub crea un repositorio público llamado exactamente **`tolo-inks.github.io`**.
-2. Sube todo el contenido de esta carpeta (no la carpeta misma).
-3. En **Settings > Pages** elige **Deploy from a branch**, rama `main`, carpeta `/ (root)`.
+El sitio vive en <https://tolo-inks.github.io/ToloInks-Developer/>, publicado con GitHub Pages desde la rama `main`. Cada cambio que se sube a GitHub se publica solo en un par de minutos.
 
-Queda en <https://tolo-inks.github.io/>. Con ese nombre de repositorio los links salen lo más cortos posible.
+Si el repositorio cambia de nombre, hay que actualizar `sitio` en `datos.json` y las direcciones `og:url` y `og:image` de `index.html`, y luego ejecutar `python3 generar.py`.
 
 ## Juegos nuevos
 
@@ -24,7 +22,7 @@ Agrega una línea en `enlaces` dentro de `datos.json` (se puede editar en la web
 { "nombre": "Instagram", "url": "https://www.instagram.com/tu-usuario", "corto": "ig" }
 ```
 
-Sale como botón arriba y además funciona `tolo-inks.github.io/ig`. Con `"oculto": true` funciona el link sin mostrar el botón. Separa cada línea con una coma, menos la última.
+Sale como botón arriba y además funciona `tolo-inks.github.io/ToloInks-Developer/ig`. Con `"oculto": true` funciona el link sin mostrar el botón. Separa cada línea con una coma, menos la última.
 
 ## Vista previa en WhatsApp y redes
 
