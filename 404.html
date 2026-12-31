@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ToloInks</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center;background:#f4f1e8;color:#141118;font:700 18px/1.4 Nunito,system-ui,sans-serif}
+h1{margin:0;font-size:32px;line-height:1.1}p{margin:0}a{color:inherit}
+</style>
+</head>
+<body>
+<h1 id="titulo">Abriendo…</h1>
+<p id="detalle"></p>
+<!-- GitHub Pages muestra esta página cuando una dirección no existe.
+     Aquí se busca si es un link corto de datos.json y se redirige. -->
+<script type="module">
+const partes = location.pathname.split('/').filter(Boolean);
+
+// El sitio puede estar en la raíz (usuario.github.io) o en una carpeta (usuario.github.io/Links).
+async function cargar() {
+  for (const base of ['/', `/${partes[0] || ''}/`]) {
+    try {
+      const r = await fetch(`${base}datos.json`, { cache: 'no-cache' });
+      if (r.ok) return { base, datos: await r.json() };
+    } catch { /* probar la siguiente ubicación */ }
+  }
+  return null;
+}
+
+async function resolver({ base, datos }) {
+  const { urlSegura, urlProyecto, reposNuevos } = await import(`${base}comun.js`);
+  const codigo = decodeURIComponent((base === '/' ? partes : partes.slice(1)).join('/')).toLowerCase();
+  const enlace = datos.enlaces.find(e => e.corto?.toLowerCase() === codigo);
+  if (enlace) return urlSegura(enlace.url);
+  const p = datos.proyectos.find(p => [p.corto, p.repo].some(c => c.toLowerCase() === codigo));
+  if (p) return urlProyecto(datos, p.repo) === location.href ? null : urlProyecto(datos, p.repo);
+  const nuevo = (await reposNuevos(datos)).find(r => r.name.toLowerCase() === codigo);
+  return nuevo && nuevo.name !== partes.at(-1) ? urlProyecto(datos, nuevo.name) : null;
+}
+
+let sitio = null, destino = null;
+try {
+  sitio = await cargar();
+  destino = sitio && await resolver(sitio);
+} catch (e) { console.warn(e); }
+
+if (destino) {
+  location.replace(destino);
+} else {
+  document.getElementById('titulo').textContent = 'Este link no existe';
+  const a = document.createElement('a');
+  a.href = sitio?.base || '/';
+  a.textContent = 'Ver todos los juegos y apps';
+  document.getElementById('detalle').append(a);
+}
+</script>
+</body>
+</html>

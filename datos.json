@@ -1,0 +1,70 @@
+{
+  "usuario": "tolo-inks",
+  "nombre": "ToloInks",
+  "frase": "App Developer",
+  "sitio": "https://tolo-inks.github.io/",
+  "enlaces": [
+    {
+      "nombre": "GitHub",
+      "url": "https://github.com/tolo-inks",
+      "corto": "github"
+    }
+  ],
+  "ocultar": [],
+  "proyectos": [
+    {
+      "repo": "Turbo-Chile",
+      "nombre": "Turbo Chile",
+      "tipo": "Carreras en 3D",
+      "descripcion": "Parte último y pasa a 15 rivales en 10 pistas, desde el desierto de Atacama hasta Torres del Paine.",
+      "corto": "turbo",
+      "logo": "img/turbo.webp",
+      "portada": "img/turbo-portada.jpg"
+    },
+    {
+      "repo": "InkMate",
+      "nombre": "InkMate",
+      "tipo": "Ajedrez en 3D",
+      "descripcion": "Juega contra la máquina o con un amigo, y aprende con 21 lecciones interactivas.",
+      "corto": "inkmate",
+      "logo": "img/inkmate.webp",
+      "portada": "img/inkmate-portada.jpg"
+    },
+    {
+      "repo": "Mi-Granjita",
+      "nombre": "Mi Granjita",
+      "tipo": "Granja relajante",
+      "descripcion": "Recoge, empaca y vende lo que dan tus animales, y haz crecer tu granja con un solo dedo.",
+      "corto": "granjita",
+      "logo": "img/granjita.webp",
+      "portada": "img/granjita-portada.jpg"
+    },
+    {
+      "repo": "EmmaLuna",
+      "nombre": "EmmaLuna",
+      "tipo": "Aprender jugando, 1 a 5 años",
+      "descripcion": "Animales, colores, números y letras en 30 actividades con voz. Sin publicidad.",
+      "corto": "emmaluna",
+      "logo": "img/emmaluna.webp",
+      "portada": "img/emmaluna-portada.jpg"
+    },
+    {
+      "repo": "Age-of-Chile",
+      "nombre": "Age of Chile",
+      "tipo": "Estrategia en tiempo real",
+      "descripcion": "Haz crecer una comunidad por 11 épocas de la historia de Chile, hasta un futuro imaginado.",
+      "corto": "age",
+      "logo": "img/age.webp",
+      "portada": "img/age-portada.jpg"
+    },
+    {
+      "repo": "DonGranero",
+      "nombre": "Don Granero",
+      "tipo": "Granja en 3D",
+      "descripcion": "Cosecha trigo, apila torres gigantes, atiende a los clientes y haz crecer tu villa.",
+      "corto": "dongranero",
+      "logo": "img/dongranero.webp",
+      "portada": "img/dongranero-portada.jpg"
+    }
+  ]
+}

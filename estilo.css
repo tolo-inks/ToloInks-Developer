@@ -1,0 +1,60 @@
+@font-face{font-family:Nunito;src:url(img/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--tinta:#141118;--papel:#f4f1e8;--rojo:#e01210;--gris:#55505c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--papel);color:var(--tinta);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid #1f6fff;outline-offset:3px}
+
+header{position:relative;background:var(--tinta);color:#fff;text-align:center;padding:calc(36px + env(safe-area-inset-top,0px)) 20px 18px;margin-bottom:clamp(76px,11vw,124px)}
+header>img{width:clamp(168px,24vw,220px);height:auto;margin:0 auto 18px;border-radius:12%}
+h1{margin:0;font-size:clamp(44px,9vw,68px);font-weight:1000;line-height:1;letter-spacing:-.02em}
+#frase{margin:12px auto 0;max-width:32ch;font-size:22px;font-weight:800;color:var(--papel);text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--rojo);color:#fff;font-weight:900;text-decoration:none}
+nav a:hover{background:#fff;color:var(--tinta)}
+.tinta{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:clamp(56px,9vw,104px);fill:var(--tinta);pointer-events:none}
+
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+article{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:1fr auto;gap:14px 16px;padding:16px;border:3px solid var(--tinta);border-radius:26px;background:#fff;transition:transform .15s}
+article:hover{transform:translateY(-3px)}
+article>img{width:112px;height:112px;object-fit:cover;border-radius:22px}
+h2{margin:0;font-size:24px;font-weight:1000;line-height:1.1}
+h2 a{text-decoration:none}
+h2 a::after{content:"";position:absolute;inset:0;border-radius:26px}
+article p{margin:6px 0 0;color:var(--gris)}
+article .tipo{margin-top:3px;color:#c40f0d;font-weight:800;font-size:15px}
+.corto{grid-column:1/-1;display:flex;gap:8px;position:relative;z-index:1}
+button{min-height:44px;border:0;border-radius:14px;padding:0 14px;background:var(--papel);color:var(--tinta);font:800 15px Nunito,system-ui,sans-serif;cursor:pointer}
+button:hover{background:#e6e1d3}
+.corto button{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.corto i{font-style:normal;color:var(--gris)}
+.corto b{flex:none}
+.corto span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abrir{display:flex;align-items:center;min-height:44px;padding:0 22px;border-radius:14px;background:var(--rojo);color:#fff;font-weight:900;text-decoration:none}
+.abrir:hover{background:var(--tinta)}
+
+.destacada{grid-column:1/-1;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 24px;padding:0;overflow:hidden}
+.destacada>img{grid-row:1/3;width:100%;height:100%;border-radius:0;aspect-ratio:1200/630}
+.destacada .texto{align-self:center;padding:22px 24px 14px 0}
+.destacada h2{font-size:clamp(30px,4vw,42px)}
+.destacada .corto{grid-column:2;padding:0 20px 20px 0}
+article:nth-of-type(even):last-of-type{grid-column:1/-1}
+
+footer{padding:36px 16px calc(36px + env(safe-area-inset-bottom,0px));text-align:center;font-weight:800}
+#aviso{position:fixed;left:50%;bottom:24px;z-index:5;transform:translate(-50%,80px);padding:12px 20px;border-radius:22px;background:var(--tinta);color:#fff;font-weight:800;visibility:hidden;transition:transform .2s,visibility .2s}
+#aviso.ver{transform:translate(-50%,0);visibility:visible}
+
+
+@media(max-width:760px){
+  .corto i{font-size:0}
+  .corto i::before{content:"/";font-size:15px}
+  main{grid-template-columns:minmax(0,1fr);gap:14px}
+  article{grid-template-columns:88px minmax(0,1fr)}
+  article>img{width:88px;height:88px;border-radius:18px}
+  .destacada{grid-template-columns:minmax(0,1fr)}
+  .destacada>img{grid-row:auto;height:auto}
+  .destacada .texto{padding:16px 16px 12px}
+  .destacada .corto{grid-column:1;padding:0 16px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
