@@ -40,6 +40,7 @@ python3 generar.py
 | `index.html`, `estilo.css` | La página |
 | `comun.js` | Detección de repos nuevos y generador de logos |
 | `404.html` | El acortador: redirige los links cortos |
+| `manifest.webmanifest`, `sw.js` | Permiten instalarla como app y abrirla sin conexión |
 | `generar.py` | Crea las páginas de vista previa |
 
 La fuente Nunito tiene licencia OFL (`img/LICENCIA-nunito.txt`).

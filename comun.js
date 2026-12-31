@@ -10,14 +10,27 @@ export function urlSegura(url) {
 
 export const urlProyecto = (datos, repo) => `https://${datos.usuario}.github.io/${encodeURIComponent(repo)}/`;
 
+// GitHub limita las consultas por visitante: la lista se recuerda 10 minutos.
+async function listarRepos(usuario) {
+  const clave = `repos-${usuario}`;
+  try {
+    const g = JSON.parse(localStorage.getItem(clave));
+    if (g && Date.now() - g.hora < 600000) return g.repos;
+  } catch { /* sin almacenamiento: se consulta siempre */ }
+  const r = await fetch(`https://api.github.com/users/${usuario}/repos?per_page=100&sort=created`);
+  if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);
+  const repos = (await r.json()).map(({ name, description, has_pages, fork, archived }) => ({ name, description, has_pages, fork, archived }));
+  try { localStorage.setItem(clave, JSON.stringify({ hora: Date.now(), repos })); } catch { /* opcional */ }
+  return repos;
+}
+
 // Repos públicos con GitHub Pages activo que no están escritos en datos.json.
 export async function reposNuevos(datos) {
-  const r = await fetch(`https://api.github.com/users/${datos.usuario}/repos?per_page=100&sort=created`);
-  if (!r.ok) throw new Error(`GitHub respondió ${r.status}`);
+  const repos = await listarRepos(datos.usuario);
   const propio = `${datos.usuario}.github.io`.toLowerCase();
   const carpeta = new URL(import.meta.url).pathname.split('/').at(-2); // repo donde vive este sitio, si no es la raíz
   const fuera = new Set([propio, carpeta, ...datos.ocultar, ...datos.proyectos.map(p => p.repo)].map(s => s.toLowerCase()));
-  return (await r.json()).filter(x => x.has_pages && !x.fork && !x.archived && !fuera.has(x.name.toLowerCase()));
+  return repos.filter(x => x.has_pages && !x.fork && !x.archived && !fuera.has(x.name.toLowerCase()));
 }
 
 // Arma la ficha de un repo nuevo leyendo el título, la descripción y el logo de su propia página.

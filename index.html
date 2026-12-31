@@ -15,6 +15,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ToloInks">
+<link rel="preload" href="img/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="comun.js">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -22,7 +29,7 @@
   <img src="img/logo.webp" alt="Logo de ToloInks: mujer con peinado tradicional japonés que sostiene una máscara de zorro" width="200" height="200">
   <h1 id="nombre">ToloInks</h1>
   <p id="frase">App Developer</p>
-  <nav id="enlaces" aria-label="Redes y enlaces"></nav>
+  <nav id="enlaces" aria-label="Redes y enlaces"><button id="instalar" type="button" hidden>Instalar app</button></nav>
   <svg class="tinta" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V38C1172 38 1176 104 1146 104S1120 34 1088 34 1062 66 1036 66 1012 24 972 24C900 24 880 40 820 40 790 40 794 82 768 82S744 30 706 30C620 30 600 18 520 18 440 18 440 44 392 44 366 44 368 74 344 74S322 28 288 28C250 28 252 56 226 56S202 40 176 40C146 40 150 116 118 116S92 36 62 36C34 36 30 48 0 48Z"/></svg>
 </header>
 <main id="proyectos" aria-label="Juegos y apps">
@@ -42,21 +49,35 @@ const el = (tag, props = {}, ...hijos) => {
 };
 const base = new URL('.', location.href);
 
-let reloj;
-function avisar(texto) {
-  $('aviso').textContent = texto;
-  $('aviso').classList.add('ver');
-  clearTimeout(reloj);
-  reloj = setTimeout(() => $('aviso').classList.remove('ver'), 2200);
+const trazos = {abrir:'M7 17 17 7M9 7h8v8',copiar:'M9 9h11v11H9zM5 15H4V4h11v1',listo:'M5 13l4.500 4.500L19 7'};
+function icono(nombre) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'i');
+  svg.setAttribute('aria-hidden', 'true');
+  const t = document.createElementNS(svg.namespaceURI, 'path');
+  t.setAttribute('d', trazos[nombre]);
+  svg.append(t);
+  return svg;
 }
 
-async function copiar(url) {
+// La confirmación sale en el mismo botón, sin tapar nada.
+async function copiar(boton, url) {
   try {
     await navigator.clipboard.writeText(url);
-    avisar('Link copiado');
   } catch {
     prompt('Copia el link:', url);
+    return;
   }
+  clearTimeout(boton.reloj);
+  boton.classList.add('listo');
+  boton.replaceChildren(icono('listo'), 'Copiado');
+  $('aviso').textContent = 'Link copiado';
+  boton.reloj = setTimeout(() => {
+    boton.classList.remove('listo');
+    boton.replaceChildren(icono('copiar'), 'Copiar');
+    $('aviso').textContent = '';
+  }, 1800);
 }
 
 function tarjeta(datos, p, destacada) {
@@ -68,8 +89,8 @@ function tarjeta(datos, p, destacada) {
 
   const botones = el('div', { className: 'botones' },
     // El título ya es el enlace accesible; este botón es la señal visual.
-    el('a', { href: destino, className: 'abrir', textContent: 'Abrir', tabIndex: -1, ariaHidden: 'true' }),
-    el('button', { type: 'button', textContent: 'Copiar', ariaLabel: `Copiar link de ${p.nombre}`, onclick: () => copiar(corto) }));
+    el('a', { href: destino, className: 'abrir', tabIndex: -1, ariaHidden: 'true' }, icono('abrir'), 'Abrir'),
+    el('button', { type: 'button', className: 'copiar', ariaLabel: `Copiar link de ${p.nombre}`, onclick: e => copiar(e.currentTarget, corto) }, icono('copiar'), 'Copiar'));
   return el('article', { className: destacada && p.portada ? 'destacada' : '' },
     img,
     el('div', { className: 'texto' },
@@ -78,6 +99,17 @@ function tarjeta(datos, p, destacada) {
       el('p', { textContent: p.descripcion })),
     botones);
 }
+
+// Android y Chrome avisan cuando la página se puede instalar.
+let instalacion;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  instalacion = e;
+  $('instalar').hidden = false;
+});
+$('instalar').onclick = () => { $('instalar').hidden = true; instalacion?.prompt(); };
+addEventListener('appinstalled', () => { $('instalar').hidden = true; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn(e.message));
 
 $('anio').textContent = Math.max(2027, new Date().getFullYear());
 
@@ -89,7 +121,7 @@ try {
   $('frase').textContent = datos.frase;
   for (const e of datos.enlaces) {
     const url = urlSegura(e.url);
-    if (url && !e.oculto) $('enlaces').append(el('a', { href: url, textContent: e.nombre, rel: 'me noopener' }));
+    if (url && !e.oculto) $('instalar').before(el('a', { href: url, textContent: e.nombre, rel: 'me noopener' }));
   }
   datos.proyectos.forEach((p, i) => $('proyectos').append(tarjeta(datos, p, i === 0)));
 
