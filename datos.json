@@ -58,13 +58,22 @@
       "portada": "img/age-portada.jpg"
     },
     {
-      "repo": "DonGranero",
+      "repo": "Don-Granero",
       "nombre": "Don Granero",
       "tipo": "Granja en 3D",
       "descripcion": "Cosecha trigo, apila torres gigantes, atiende a los clientes y haz crecer tu villa.",
       "corto": "dongranero",
       "logo": "img/dongranero.webp",
       "portada": "img/dongranero-portada.jpg"
+    },
+    {
+      "repo": "Mascotas-vs-Aliens",
+      "nombre": "Mascotas vs. Aliens",
+      "tipo": "Defensa con humor",
+      "descripcion": "Los aliens quieren robar tu refrigerador y los humanos duermen. Defiéndelo con cinco mascotas con superpoderes.",
+      "corto": "mascotas",
+      "logo": "img/mascotas.webp",
+      "portada": "img/mascotas-portada.jpg"
     }
   ]
 }
